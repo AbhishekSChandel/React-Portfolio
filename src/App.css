@@ -1,0 +1,74 @@
+/* Smooth scrolling for the entire page */
+:root {
+  /* Modern Professional Color Scheme */
+  --color-primary-dark: #1E293B;      /* Slate 800 - Main backgrounds */
+  --color-secondary-dark: #334155;    /* Slate 700 - Card backgrounds */
+  --color-accent-primary: #3B82F6;    /* Blue 500 - CTAs, links */
+  --color-accent-secondary: #10B981;  /* Emerald 500 - Success states */
+  --color-text-light: #F8FAFC;        /* Slate 50 - Text on dark */
+  --color-text-dark: #0F172A;         /* Slate 900 - Text on light */
+  --color-light-bg: #F1F5F9;          /* Slate 100 - Light sections */
+  --color-border: #475569;            /* Slate 600 - Borders */
+  --color-hover: #2563EB;             /* Blue 600 - Hover states */
+  --color-muted: #94A3B8;             /* Slate 400 - Muted text */
+}
+
+html {
+  scroll-behavior: smooth;
+  font-size: 16px; /* Standard readable font size */
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background-color: var(--color-primary-dark);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--color-accent-primary);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-hover);
+}
+
+/* Hover effects for navigation items */
+.nav-link {
+  position: relative;
+  transition: all 0.3s ease;
+}
+
+.nav-link::after {
+  content: '';
+  position: absolute;
+  width: 0;
+  height: 2px;
+  bottom: -2px;
+  left: 0;
+  background-color: var(--color-accent-primary);
+  transition: width 0.3s ease;
+}
+
+.nav-link:hover::after {
+  width: 100%;
+}
+
+/* Smooth transition for all interactive elements */
+* {
+  transition: color 0.2s ease, background-color 0.2s ease, transform 0.2s ease, opacity 0.2s ease;
+}
+
+/* Custom font size classes - 25% reduction from Tailwind defaults */
+.text-xs-custom { font-size: 9px; } /* was text-xs (12px) */
+.text-sm-custom { font-size: 10.5px; } /* was text-sm (14px) */
+.text-base-custom { font-size: 12px; } /* was text-base (16px) */
+.text-lg-custom { font-size: 13.5px; } /* was text-lg (18px) */
+.text-xl-custom { font-size: 15px; } /* was text-xl (20px) */
+.text-2xl-custom { font-size: 18px; } /* was text-2xl (24px) */
+.text-3xl-custom { font-size: 22.5px; } /* was text-3xl (30px) */
+.text-4xl-custom { font-size: 27px; } /* was text-4xl (36px) */
+.text-5xl-custom { font-size: 36px; } /* was text-5xl (48px) */
